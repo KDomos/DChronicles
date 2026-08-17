@@ -1,0 +1,80 @@
+{
+  "theme": "The Dual-Identity Editorial Platform",
+  "concept": "A high-contrast news magazine blended with a warm, personal portfolio. The design creates a sharp visual boundary between the 'Gossip/Local News' (loud, brutalist, grid-heavy) and the 'Personal Blog' (elegant, spacious, serif-driven).",
+  "typography": {
+    "blog_headings": "Cormorant Garamond",
+    "news_headings": "Cabinet Grotesk",
+    "body_and_ui": "IBM Plex Sans",
+    "pairing_rules": "Use Cabinet Grotesk (Black/Bold) tightly tracked for Gossip. Use Cormorant Garamond (Regular/Italic) with ample line height for Blog. Use IBM Plex Sans for all meta, dates, UI buttons, and admin dashboard."
+  },
+  "colors": {
+    "global_background": "#FDFBF7",
+    "text_primary": "#0D0D0D",
+    "text_secondary": "#595959",
+    "gossip_theme": {
+      "accent": "#E63946",
+      "surface": "#FFFFFF",
+      "border": "#0D0D0D"
+    },
+    "blog_theme": {
+      "accent": "#E07A5F",
+      "surface": "#F4F1DE",
+      "border": "#D2CDB6"
+    },
+    "admin_theme": {
+      "background": "#09090B",
+      "surface": "#18181B",
+      "accent": "#F4F4F5",
+      "border": "#27272A",
+      "text": "#FAFAFA"
+    }
+  },
+  "layout_and_grids": {
+    "homepage": "Asymmetrical split. Top section acts like a newspaper broadsheet for Gossip (3-column bento grid, thick 1px/2px black borders, red accents). Lower section transitions into the Personal Blog with a single-column, center-aligned editorial flow with generous padding (p-12 to p-24).",
+    "gallery": "Masonry or bento-style image grid. No gaps, or thick white borders between images. Images must feel like a photo essay.",
+    "admin_dashboard": "Sidebar layout. Strict geometric grid, dark mode by default to separate from the public-facing site. 1px borders, muted text, dense data display."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Images in Gossip section snap to grayscale on hover. Images in Blog section have a slow, gentle zoom (scale-105 over 0.5s). Buttons have a harsh 2px solid border that fills with color on hover.",
+    "page_transitions": "Instant and snappy. No slow fades. Use raw cut transitions to mimic turning a page.",
+    "admin_interactions": "Subtle background color shifts on row hover. Fast, functional transitions."
+  },
+  "components": {
+    "gossip_card": "Sharp corners (rounded-none). 1px solid black border. Red category pill. Heavy Cabinet Grotesk title.",
+    "blog_card": "No visible border. Image with soft shadow. Cormorant Garamond title. Terracotta text for the date.",
+    "buttons": "Pill-shaped for Blog (soft, welcoming). Sharp rectangular for Gossip and Admin (urgent, structured)."
+  },
+  "visual_enhancers": {
+    "textures": "Subtle SVG noise overlay across the public site to give a newsprint/magazine feel.",
+    "borders": "Use strict 1px and 2px black borders in the Gossip section to separate articles, mimicking physical newspaper columns."
+  },
+  "image_urls": {
+    "hero_gossip": "https://images.unsplash.com/photo-1781413587644-63623a927710?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHw0fHxsb2NhbCUyMGRpc3RyaWN0JTIwc3RyZWV0JTIwcGhvdG9ncmFwaHl8ZW58MHx8fHwxNzg1NDQzOTk0fDA&ixlib=rb-4.1.0&q=85",
+    "hero_blog": "https://images.unsplash.com/photo-1536766768598-e09213fdcf22?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwzfHxlZGl0b3JpYWwlMjBwb3J0cmFpdCUyMHdhcm18ZW58MHx8fHwxNzgyMDE5MTQ2fDA&ixlib=rb-4.1.0&q=85",
+    "gallery_1": "https://images.pexels.com/photos/5651879/pexels-photo-5651879.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "gallery_2": "https://images.unsplash.com/photo-1782364743022-81d2b0d9cc9e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwzfHxsb2NhbCUyMGRpc3RyaWN0JTIwc3RyZWV0JTIwcGhvdG9ncmFwaHl8ZW58MHx8fHwxNzg1NDQzOTk0fDA&ixlib=rb-4.1.0&q=85",
+    "news_filler": "https://images.unsplash.com/photo-1495020689067-958852a7765e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxuZXdzcGFwZXIlMjBzdGFjayUyMHJlYWRpbmd8ZW58MHx8fHwxNzg1NDQzOTk0fDA&ixlib=rb-4.1.0&q=85"
+  },
+  "instructions_to_main_agent": [
+    "Do not use generic fonts like Inter, Roboto, or Open Sans for headings. Rely exclusively on Cabinet Grotesk (Gossip) and Cormorant Garamond (Blog).",
+    "Ensure strict visual separation between Gossip and Blog. Gossip is blocky, bordered, and aggressive. Blog is airy, borderless, and elegant.",
+    "Implement the Dashboard in a distinct dark theme (Swiss High-Contrast) to psychologically separate 'work/admin' from 'reading/public'.",
+    "All interactive elements MUST have data-testid attributes.",
+    "Use lucide-react for all iconography. Keep icons minimal in the public view, only using them for essential actions (share, comment).",
+    "Never center-align long paragraphs. Left-align body text for readability.",
+    "For WhatsApp share, use a standard a href with wa.me link formatting or a dedicated share button.",
+    "Ensure the contact form and comment sections look like editorial submission forms (thick bottom borders on inputs, no full borders, brutalist style)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic outputs. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: `transition: all`.",
+    "You MUST NOT center align the app container, ie do not add `.App { text-align: center; }` in the css file.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "NEVER use AI assistant Emoji characters like robot, brain, lightbulb, etc for icons.",
+    "Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN."
+  ]
+}

@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap");
+
+@layer base {
+  :root {
+    --background: 40 43% 98%;
+    --foreground: 0 0% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+    --primary: 0 0% 5%;
+    --primary-foreground: 40 43% 98%;
+    --secondary: 44 30% 92%;
+    --secondary-foreground: 0 0% 5%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 0 0% 35%;
+    --accent: 355 78% 56%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 355 78% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 15% 85%;
+    --input: 40 15% 90%;
+    --ring: 0 0% 5%;
+    --radius: 0.25rem;
+
+    --gossip-accent: 355 78% 56%;
+    --blog-accent: 14 68% 63%;
+    --blog-surface: 46 45% 92%;
+    --blog-border: 47 22% 76%;
+
+    --admin-bg: 240 6% 5%;
+    --admin-surface: 240 4% 10%;
+    --admin-border: 240 4% 18%;
+    --admin-text: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    background-color: hsl(var(--background));
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: hsl(var(--gossip-accent));
+    color: white;
+  }
+}
+
+/* Typography helpers */
+.font-blog {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-feature-settings: "liga", "dlig";
+}
+.font-gossip {
+  font-family: "Cabinet Grotesk", "Helvetica Neue", sans-serif;
+  letter-spacing: -0.02em;
+}
+.font-ui {
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+/* Newsprint noise texture overlay */
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Gossip card grayscale hover */
+.gossip-img {
+  transition:
+    filter 0.4s ease,
+    transform 0.5s ease;
+}
+.gossip-img:hover {
+  filter: grayscale(100%);
+}
+
+.blog-img {
+  transition: transform 0.6s ease;
+}
+.group:hover .blog-img {
+  transform: scale(1.04);
+}
+
+/* Editorial input style */
+.editorial-input {
+  border: none;
+  border-bottom: 2px solid hsl(var(--foreground));
+  border-radius: 0;
+  background: transparent;
+  padding: 0.75rem 0;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+.editorial-input:focus {
+  outline: none;
+  border-bottom-color: hsl(var(--gossip-accent));
+}
+
+/* Admin scrollbar */
+.admin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.admin-scroll::-webkit-scrollbar-track {
+  background: hsl(var(--admin-bg));
+}
+.admin-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--admin-border));
+  border-radius: 4px;
+}
+
+/* Prose editorial body */
+.prose-editorial p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  line-height: 1.75;
+  margin-bottom: 1.4rem;
+  color: hsl(var(--foreground));
+}
+.prose-editorial p:first-of-type::first-letter {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 4.5rem;
+  float: left;
+  line-height: 0.85;
+  padding-right: 0.5rem;
+  padding-top: 0.35rem;
+  font-weight: 800;
+}
+.prose-news p {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-bottom: 1.1rem;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
